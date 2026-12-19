@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Thread · Barcode workflow proposal</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--green:#006344;--ink:#123930;--red:#a43620;--tan:#faf8f1;--mint:#ddf3e8}
+body{margin:0;color:var(--ink);font:16px/1.45 'Open Sans',system-ui,sans-serif;background:#edece5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main,.tools,.try{max-width:794px;margin:auto}
+section{background:white;padding:40px 42px;margin:24px 0}
+.tools{background:var(--ink);color:white;padding:19px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+a{display:inline-block;background:var(--mint);border-radius:9px;color:var(--ink);padding:12px 15px;text-decoration:none;font-weight:bold}
+header{font-size:12px;font-weight:bold;color:var(--green);letter-spacing:1.6px;border-bottom:1px solid #a1bdb1;padding-bottom:13px}
+.row,header{display:flex;align-items:center;justify-content:space-between;gap:9px}
+h1,h2,p{margin:0}h1{font: bold 36px/1.22 Georgia,'Noto Serif',serif;letter-spacing:-1px;margin:17px 0 10px}h2{font-size:21px;letter-spacing:-.4px;margin:0 0 13px}
+.lead{font-size:16px;line-height:1.55;color:#38574c}
+.phones,.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:23px 0 18px}
+.step{font-size:19px;font-weight:750;margin:0 0 12px;letter-spacing:-.5px}
+.step i{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:9px;color:var(--green);font-style:normal;border-radius:50%;background:var(--mint);font-size:15px}
+.phone{background:var(--tan);border-radius:29px;border:4px solid var(--ink);padding:16px;min-height:458px;font-size:16px;font-weight:650;display:flex;flex-direction:column;gap:11px;line-height:1.37}
+.phone .title{font-size:20px;letter-spacing:-.5px}
+.phone small,.sub{display:block;color:#456258;font-size:14px;font-weight:550}
+.garment{width:82px;border-radius:12px}
+.info{display:flex;gap:14px;align-items:center}
+.info strong{display:block;font-size:18px}
+.field,.opt,.tag,.box{border:1px solid #bdcdc6;border-radius:11px;background:white;padding:10px 11px}
+.field b{font-size:18px}
+.opt{text-align:center;flex:1;color:var(--green);background:white;border-color:var(--green)}
+.action{background:var(--green);color:white;border-radius:12px;text-align:center;font-size:17px;font-weight:bold;padding:14px 5px;margin-top:auto}
+.pill{padding:5px 9px;background:var(--mint);color:var(--green);border-radius:9px;font-size:14px}
+.tag{display:block;margin:0 auto;text-align:center;color:#101010;font-size:14px;letter-spacing:1.5px;line-height:1.25;width:245px;max-width:100%;padding:9px 3px}
+.tag img{width:100%;display:block;margin:4px auto}
+.discount{background:var(--mint);border-radius:10px;padding:11px;color:var(--green)}
+.caption{font-size:14px;margin:10px 0 0;color:#3a564d}
+.tip{border-top:1.8px solid var(--ink);margin-top:20px;padding-top:14px}
+.tip .pair{margin:0}
+.tip p{font-size:14px;line-height:1.5}
+.tip b{display:block;margin-bottom:4px;font-size:16px}
+.tip .last{margin-top:15px;padding:12px 14px;background:#f8efe2;border-radius:9px;color:#644025}
+.total{font-size:26px;color:var(--green)}
+.capture{background:#e1eee7;border-radius:12px;padding:20px 18px;position:relative}
+.capture:after{position:absolute;content:"";top:50%;left:4%;width:92%;height:1.5px;background:#b64320}
+.try{padding:28px;background:white;margin-bottom:50px}
+button,input{font:inherit;min-height:56px;padding:10px 13px;border:1px solid #87a79c;border-radius:10px;background:white;color:var(--ink);max-width:100%}
+button{cursor:pointer;font-weight:bold;background:var(--mint)}button:active{background:#bae5c8}
+.try label{display:block;font-weight:bold;margin:15px 0 5px}
+.try input{width:100%;font-size:20px}
+.try .btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.try .result{background:var(--tan);border-radius:18px;padding:20px;margin:15px 0}
+.try .discount{margin-top:12px;font-size:18px}
+.warn{color:var(--red);font-weight:bold}
+@media screen and (max-width:680px){
+ .phones,.pair{grid-template-columns:1fr;gap:25px}
+ section{padding:24px 16px;margin:12px 0}
+ .tools,.try{padding:16px}
+ .tools a{font-size:15px}
+ .phone{max-width:390px;margin:auto;font-size:18px}
+ h1{font-size:31px}
+ .tip p,.caption{font-size:16px}
+ .step{font-size:20px}
+ header{font-size:10px;letter-spacing:1px}
+}
+@media print{
+ .tools,.try,.screen{display:none}
+ section{padding:36px 42px 12px;margin:0;break-after:page;min-height:0}
+ section:last-of-type{break-after:auto}
+ main{max-width:none}body{background:white}
+}
+
+.row.sub{display:flex}
+.phone{min-height:490px}
+.phones>div,.phone,.capture{min-width:0}
+@media screen and (max-width:359px){
+.phone{padding:12px;font-size:16px}
+.phone .title{font-size:18px}
+.tag{font-size:13px}
+.capture{padding:15px 7px}
+.opt{padding:10px 5px}
+.row{flex-wrap:wrap}
+}
+</style>
+<div class=tools><b>Thread &nbsp; / &nbsp; Design preview</b><a href="proposal.pdf">Open A4 proposal</a><a href="test-labels.pdf">Print test labels</a><a href="#demo">Try a price</a></div>
+<main>
+<section>
+<header><span>THREAD &nbsp; / &nbsp; INVENTORY PROPOSAL</span><span>01 &nbsp; STOCK</span></header>
+<h1>From delivery to label</h1>
+<p class=lead>Ten indigo kurtis arrive together, six medium and four large. Give each size its own code and print a sticker for every piece.</p>
+<div class=phones>
+<div><div class=step><i>1</i>Stock → New product</div>
+<div class=phone>
+<div class="row title">New product <span class=pill>हिन्दी</span></div>
+<div class=info><img class=garment src=kurti.svg alt="Illustration for the product photo"><div><strong>Indigo kurti</strong>Block print<br><span class=sub>↻ Retake photo</span></div></div>
+<div class="field row">Cost per piece <b>₹480</b></div>
+<div class="field row">Max selling price <b>₹850</b></div>
+<div class="row">Size M <span class=opt>−</span> 6 <span class=opt>+</span></div>
+<div class="row">Size L <span class=opt>−</span> 4 <span class=opt>+</span></div>
+<div class="row sub">10 pieces<span>Stock cost ₹4,800</span></div>
+<div class=action>Save &amp; queue 10 labels</div>
+</div>
+<p class=caption>Take one photo and reuse it for both sizes. Saving adds ten pieces to stock immediately, even if you print tomorrow.</p></div>
+<div><div class=step><i>2</i>☰ Menu → Labels</div>
+<div class=phone>
+<div class="row title">Labels <span class=pill>10 waiting</span></div>
+<div class=box>
+<div class=row>Indigo kurti · M<b>× 6</b></div><small>10001201</small></div>
+<div class=box><div class=row>Indigo kurti · L<b>× 4</b></div><small>10001202</small></div>
+<div class=tag>INDIGO KURTI &nbsp; / &nbsp; M<img src=code0.svg alt="Barcode for medium kurti">10001201</div>
+<div class="row sub">A4 sheet<span>50 × 25 mm</span></div>
+<div class=action>Preview 10 labels</div>
+</div>
+<p class=caption>Print the PDF and confirm the sheet came out correctly. Keep failed jobs pending. Reprinting a damaged label leaves stock unchanged.</p></div>
+</div>
+<div class=tip><h2>What deserves a separate barcode?</h2>
+<div class=pair><p><b>Same item, same cost</b>Use one code for identical pieces. Three more medium kurtis at ₹480? Restock the medium entry and queue three labels with the same code.</p>
+<p><b>Different cost, size or colour</b>Create a new batch for a later delivery at ₹520. Give it a fresh code so the old labels still bring up the original ₹480 cost.</p></div>
+<p class=last>Use a permanent internal number in Code 128. Keep cost and selling price off the sticker so you can change prices later. Leave any required retail tags in place.</p></div>
+</section>
+<section>
+<header><span>THREAD &nbsp; / &nbsp; INVENTORY PROPOSAL</span><span>02 &nbsp; SELL</span></header>
+<h1>From scan to sale</h1>
+<p class=lead>Keep Sell, Stock and Hisab as the three main tabs. Put Scan at the top of Sell. The picture and size help your parents check they have the right garment before entering a price.</p>
+<div class=phones>
+<div><div class=step><i>3</i>Sell → Scan or search</div>
+<div class=phone>
+<div class="row title">Scan a label <span class=pill>हिन्दी</span></div>
+<div class=capture><div class=tag>INDIGO KURTI &nbsp; / &nbsp; M<img src=code0.svg alt="Sample label">10001201</div></div>
+<small>Or type the number below the bars</small>
+<div class="row field">10001201 <span style="color:#006344">Find →</span></div>
+<div class=info><img class=garment src=kurti.svg alt=""><div><strong>Indigo kurti</strong>Size M · 6 left<br><b class=total>₹850</b></div></div>
+<div class=opt>Show cost</div>
+</div>
+<p class=caption>Scanning fills in the sale form. Reveal cost privately when needed. If the code is unknown, offer a retry or name search.</p></div>
+<div><div class=step><i>4</i>Agree on the price</div>
+<div class=phone>
+<div class="row title">Indigo kurti · M<span class=pill>1 piece</span></div>
+<div class="row sub">Maximum ₹850<span>Discount ₹70</span></div>
+<div class="field row">Selling price <b class=total>₹780</b></div>
+<div class=row><div class=opt>−₹50</div><div class=opt>−₹10</div><div class=opt>Reset</div></div>
+<div class=discount><div class=row>Cost ₹480 <small>Hide</small></div>Gross profit ₹300</div>
+<div class=row><div class="opt" style="background:#ddf3e8">✓ Cash</div><div class=opt>UPI</div></div>
+<div class=action>Save sale · ₹780</div>
+</div>
+<p class=caption>Only Save Sale changes stock. Medium drops from six to five, large stays at four. Hisab records ₹780 cash. The next sale starts at ₹850.</p></div>
+</div>
+<div class=tip><h2>What needs to work in the shop?</h2>
+<div class=pair><p><b>Price protection</b>Block prices above the maximum. Require confirmation below cost. Save the actual price and unit cost with each sale. Undo restores stock and reverses the sale in Hisab.</p>
+<p><b>Offline access</b>Move records and compressed photos to IndexedDB. Bundle a scanner that works offline. Keep number entry available if camera permission is denied. Back up photos and codes together.</p></div>
+<p class=last>Test on the shop phone and printer. Restore a backup, reopen offline and scan the same labels again. These screens use sample data.</p></div>
+</section>
+</main>
+<div class=try id=demo>
+<h2>Try a negotiated price</h2><p>This example uses two sample codes. It never opens the camera or changes your shop records.</p>
+<label for=code>Sticker number</label><input id=code inputmode=numeric maxlength=8 value="10001201">
+<div class=btns><button onclick="lookup('10001201')">Medium · 10001201</button><button onclick="lookup('10001202')">Large · 10001202</button></div>
+<p id=miss class=warn hidden>No matching code. Try a sample number above.</p>
+<div class=result id=match><div class=info><img src=kurti.svg class=garment alt=""><div><strong id=item></strong>Maximum ₹850</div></div>
+<label for=ask>Price for one piece (₹)</label><input id=ask type=number min=1 max=850 inputmode=numeric>
+<div class=btns><button onclick="change(-50)">−₹50</button><button onclick="change(-10)">−₹10</button><button onclick="change(850,true)">Reset</button><button id=reveal>Show cost</button></div>
+<div aria-live=polite id=out class=discount></div>
+</div></div>
+<script>
+const el=id=>document.getElementById(id)
+let visible=false
+function lookup(v){
+ el('code').value=v
+ let medium=v==='10001201',ok=medium||v==='10001202'
+ el('miss').hidden=ok;el('match').hidden=!ok
+ el('item').textContent='Indigo kurti · '+(medium?'M · 6 left':'L · 4 left')
+ visible=false;change(850,true)
+}
+function change(v,reset=false){el('ask').value=reset?v:Math.max(1,+el('ask').value+v);calc()}
+function calc(){
+ let n=+el('ask').value
+ el('reveal').textContent=visible?'Hide cost':'Show cost'
+ let valid=Number.isInteger(n)&&n>0&&n<=850
+ el('out').classList.toggle('warn',!valid||n<480)
+ el('out').textContent=!valid?'Enter a whole rupee price between ₹1 and ₹850.':
+ (n<480?'Below cost. Confirm before saving. ':'')+'Discount ₹'+(850-n)+(visible?' · Cost ₹480 · Gross '+(n>=480?'profit':'loss')+' ₹'+Math.abs(n-480):'')
+}
+el('code').oninput=e=>lookup(e.target.value)
+el('ask').oninput=calc;el('reveal').onclick=()=>{visible=!visible;calc()};lookup('10001201')
+</script></html>
